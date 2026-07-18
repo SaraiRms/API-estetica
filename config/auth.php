@@ -44,7 +44,7 @@ return [
         ],
         'admin' => [
             'driver' => 'sanctum',
-            'provider' => 'users',
+            'provider' => 'administradores',
         ],
     ],
 
@@ -70,11 +70,11 @@ return [
             'driver' => 'eloquent',
             'model' => env('AUTH_MODEL', User::class),
         ],
-
-        // 'users' => [
-        //     'driver' => 'database',
-        //     'table' => 'users',
-        // ],
+        
+       'administradores' => [
+            'driver' => 'eloquent',
+            'model' => env('AUTH_ADMIN_MODEL', App\Models\Administrador::class),
+        ],
     ],
 
     /*
