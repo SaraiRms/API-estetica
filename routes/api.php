@@ -29,14 +29,14 @@ use App\Http\Controllers\SocialController;
 
 // // Login publico
 // Route::view('/login', 'login.login')->name('login');
-// Route::post('/login', [LoginController::class, 'login']);
+Route::post('/login', [LoginController::class, 'login']);
 // Route::post('/logout', [LoginController::class, 'logout'])->name('logout');
 
 
 // // Acceso restringido (solo admins autenticados)
-// Route::middleware(['auth:admin'])->group(function () {
+//Route::middleware(['auth:admin'])->group(function () {
 //    // Dashboard
-//   Route::get('/dashboard', [AdministradorController::class, 'index'])->name('dashboard');
+Route::get('/dashboard', [AdministradorController::class, 'index'])->name('dashboard');
 // //Route::view('/servicios','/servicios/inicio');
 // //Route::view('/productos','/productos/inicio');
 // //Route::view('/citas','/citas/inicio');
@@ -127,11 +127,10 @@ Route::post('/pedidos/eliminar-logico/{id}', [PedidoController::class, 'eliminar
 
 // Administradores
 Route::get('/administradores', [AdministradorController::class, 'listado']);
-Route::get('/administradores/formulario', [AdministradorController::class, 'crear']);
-Route::post('/administradores', [AdministradorController::class, 'guardar'])->name('administradores.guardar');
-Route::get('/administradores/editar/{id}', [AdministradorController::class, 'editar'])->name('administradores.editar');
-Route::post('/administradores/actualizar/{id}', [AdministradorController::class, 'actualizar'])->name('administradores.actualizar');
-// Route::get('/administradores/mostrar/{id}', [AdministradorController::class, 'mostrar'])->name('administradores.mostrar');
-Route::post('/administradores/eliminar/{id}', [AdministradorController::class, 'eliminar'])->name('administradores.eliminar');
-Route::post('/administradores/eliminar-logico/{id}', [AdministradorController::class, 'eliminarLogico'])->name('administradores.eliminar-logico');
+Route::post('/administradores', [AdministradorController::class, 'guardar']);
+Route::get('/administradores/editar/{id}', [AdministradorController::class, 'editar']);
+Route::post('/administradores/actualizar/{id}', [AdministradorController::class, 'actualizar']);
+Route::get('/administradores/mostrar/{id}', [AdministradorController::class, 'mostrar']);
+Route::post('/administradores/eliminar/{id}', [AdministradorController::class, 'eliminar']);
+Route::post('/administradores/eliminar-logico/{id}', [AdministradorController::class, 'eliminarLogico']);
 

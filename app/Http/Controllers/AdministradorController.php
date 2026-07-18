@@ -9,6 +9,13 @@ use Illuminate\Support\Facades\Validator;
 
 class AdministradorController extends Controller
 {
+
+    //index
+    public function index() {
+        //return "Este es el dashboard de administradores";
+        return response()->json(['message' => 'Bienvenido al dashboard de administradores']);
+    }
+
     //
     public function listado() {
         //return "Este es el listado de administradores";

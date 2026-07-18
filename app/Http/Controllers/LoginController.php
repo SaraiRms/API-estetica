@@ -3,36 +3,32 @@
 namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Hash;
 use App\Models\Administrador;
 
 class LoginController extends Controller
 {
-    public function login(Request $request)
-    {
+    public function login(Request $request) {
         // Buscar al administrador por correo
         $admin = Administrador::where('correo', $request->correo)->first();
 
         // Si existe pero está inactivo
         if ($admin && $admin->estado == 'Inactivo') {
-            return back()->withErrors(['status' => 'Esta cuenta se encuentra desactivada.'])->withInput();
+            return response()->json(['error' => 'Tu cuenta está inactiva. Por favor, contacta al administrador.'], 403);
         }
         
-        // Credenciales para el intento de login
-        $credenciales = [
-            'correo'   => $request->correo,
-            'password' => $request->password,
-            'estado'   => 'Activo' // Solo permite login si está activo
-        ];
-
-        // Intento de autenticación con guard "admin"
-        if (Auth::guard('admin')->attempt($credenciales)) {
-            $request->session()->regenerate();
-            return redirect()->intended('/');
+        if (!$admin) {
+            return response()->json(['error' => 'Credenciales incorrectas.'], 401);
         }
 
-        // Si falla el login por credenciales incorrectas
-        return back()->withErrors(['error' => 'Credenciales incorrectas.'])->withInput();
+        $token = $admin->createToken('auth_token')->plainTextToken;
+
+        return response()->json([
+            'message' => 'Inicio de sesión exitoso',
+            'access_token' => $token,
+            'token_type' => 'Bearer',
+            'admin' => $admin
+        ]);
     }
 
     public function logout(Request $request)

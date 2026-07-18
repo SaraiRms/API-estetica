@@ -65,8 +65,8 @@ class ClienteController extends Controller
             $ruta = $file->storeAs('clientes', $nombre, 'public');
             $cliente->imagen = url('/storage/' . $ruta);
         }
+         $cliente->save();
 
-        $cliente->save();
 
         return response()->json(['message' => 'Cliente creado exitosamente'], 201); //201 Created
      }
